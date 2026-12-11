@@ -439,7 +439,7 @@
     <div class="section-label reveal" style="justify-content:center">Get Started</div>
     <h2 class="section-title reveal stagger-1">Find out where AI<br>fits your business</h2>
     <p class="section-desc reveal stagger-2">Book a free 30-minute strategy session. You'll leave with two or three specific places AI can save you time, whether or not we work together.</p>
-    <form class="cta-form reveal stagger-3" id="ctaForm" novalidate>
+    <form class="cta-form reveal stagger-3" id="ctaForm" data-clarity-mask="true" novalidate>
       <input type="email" name="email" placeholder="Enter your email address" aria-label="Email address" autocomplete="email" required>
       <input type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
       <button type="submit" class="btn-primary">Let's Talk</button>
@@ -475,17 +475,19 @@
           <a href="process.html">Our Process</a>
           <a href="clients.html">Client Stories</a>
           <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Grand Strand Digital. All rights reserved.</span>
-      <span>The Grand Strand, South Carolina</span>
+      <span><a href="privacy.html" style="color:inherit">Privacy</a> · The Grand Strand, South Carolina</span>
     </div>
   </div>
 </footer>
 
 <script src="shared.js?v=20261120-theme"></script>
+<script src="clarity-consent.js?v=20261211" defer></script>
 <script>
 // Hero content shows immediately (no scroll needed)
 document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
