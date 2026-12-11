@@ -166,7 +166,7 @@
           <div class="fp-step" data-step="3"><span class="fp-num">03</span>Details</div>
         </div>
 
-        <form id="contactForm" novalidate>
+        <form id="contactForm" data-clarity-mask="true" novalidate>
           <!-- Step 1 -->
           <div class="form-step active" data-step="1">
             <div class="form-grid">
@@ -292,7 +292,7 @@
         </form>
 
         <!-- Success Message -->
-        <div class="success-message" id="successMessage" tabindex="-1" role="status">
+        <div class="success-message" id="successMessage" data-clarity-mask="true" tabindex="-1" role="status">
           <div class="success-icon">&#9989;</div>
           <h3>Thank You!</h3>
           <p>Thanks! We'll be in touch within one business day to schedule your call.</p>
@@ -357,18 +357,20 @@
           <a href="process.html">Our Process</a>
           <a href="clients.html">Client Stories</a>
           <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Grand Strand Digital. All rights reserved.</span>
-      <span>The Grand Strand, South Carolina</span>
+      <span><a href="privacy.html" style="color:inherit">Privacy</a> · The Grand Strand, South Carolina</span>
     </div>
   </div>
 </footer>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="shared.js?v=20261120-theme"></script>
+<script src="clarity-consent.js?v=20261211" defer></script>
 <script>
 const form = document.getElementById('contactForm');
 const steps = document.querySelectorAll('.form-step');

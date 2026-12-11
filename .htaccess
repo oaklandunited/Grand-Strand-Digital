@@ -15,6 +15,9 @@ ServerSignature Off
     # The site no longer runs WordPress: refuse the old attack surface
     # (password guessing on wp-login/xmlrpc, plugin exploits) even if files linger on the server.
     RewriteRule ^(xmlrpc\.php|wp-login\.php|wp-config\.php|wp-cron\.php|wp-signup\.php|wp-trackback\.php|wp-links-opml\.php|wp-blog-header\.php|wp-load\.php|wp-settings\.php|wp-mail\.php|wp-activate\.php|wp-comments-post\.php|index\.php|readme\.html|license\.txt|wp-admin(/.*)?|wp-includes(/.*)?|wp-content(/.*)?|wp-json(/.*)?)$ - [F,L,NC]
+
+    # Clean URL for the privacy policy
+    RewriteRule ^privacy/?$ privacy.html [L]
 </IfModule>
 
 # Hide dotfiles, logs, backups, docs and data files
@@ -29,7 +32,7 @@ ServerSignature Off
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Header always set Cross-Origin-Opener-Policy "same-origin"
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
     Header unset X-Powered-By
 
     # HTML always revalidates so updates show up immediately
