@@ -16,8 +16,9 @@ ServerSignature Off
     # (password guessing on wp-login/xmlrpc, plugin exploits) even if files linger on the server.
     RewriteRule ^(xmlrpc\.php|wp-login\.php|wp-config\.php|wp-cron\.php|wp-signup\.php|wp-trackback\.php|wp-links-opml\.php|wp-blog-header\.php|wp-load\.php|wp-settings\.php|wp-mail\.php|wp-activate\.php|wp-comments-post\.php|index\.php|readme\.html|license\.txt|wp-admin(/.*)?|wp-includes(/.*)?|wp-content(/.*)?|wp-json(/.*)?)$ - [F,L,NC]
 
-    # Clean URL for the privacy policy
-    RewriteRule ^privacy/?$ privacy.html [L]
+    # Clean URL for the privacy policy (redirect trailing slash so relative assets resolve)
+    RewriteRule ^privacy/$ /privacy [R=301,L]
+    RewriteRule ^privacy$ privacy.html [L]
 </IfModule>
 
 # Hide dotfiles, logs, backups, docs and data files
