@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "brandId": "grand-strand-digital",
+  "legalName": "Grand Strand Digital",
+  "streetAddress": {
+    "street": "",
+    "city": "Myrtle Beach",
+    "region": "SC",
+    "postalCode": "",
+    "country": "US"
+  },
+  "serviceArea": "Myrtle Beach and the Grand Strand (Wilmington to Pawleys Island), plus clients nationwide",
+  "phone": "843-900-1976",
+  "email": "hello@grandstranddigital.com",
+  "googleBusinessProfileUrl": "",
+  "awards": [],
+  "reviews": [],
+  "clients": [],
+  "version": 1,
+  "updatedAt": "2026-12-13T16:00:00.000Z",
+  "publishedAt": null,
+  "lastPublish": null
+}
