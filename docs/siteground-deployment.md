@@ -46,7 +46,8 @@ Add the following secrets:
 
 - **Automatic Trigger**: Any commit pushed to the `main` branch automatically triggers the sync.
 - **Manual Trigger**: You can also manually trigger a deployment at any time from GitHub by going to the **Actions** tab → **Deploy to SiteGround** → **Run workflow**.
-- **Excluded Files** (never uploaded, never deleted on the server): `/.git/`, `/.github/`, `/docs/`, `/api/config.php` (your live credentials), `/svg-logo-mockup-lab.html`, log files, `/.well-known/`, `/cgi-bin/`, `.user.ini`.
+- **Excluded Files** (never uploaded, never deleted on the server): `/.git/`, `/.github/`, `/docs/`, `/data/` (business profile source; baked into HTML before rsync), `/scripts/`, `/api/config.php` (your live credentials), `/svg-logo-mockup-lab.html`, log files, `/.well-known/`, `/cgi-bin/`, `.user.ini`.
+- **Business profile:** before rsync, the workflow runs `python3 scripts/sync-business-profile.py` so NAP/proof from `data/business-profile.json` are in the HTML that ships (see README).
 - **Prune (manual only)**: *Run workflow* has a **prune** checkbox. When ticked, rsync runs with `--delete` and removes every server file in `public_html` that is not in the repo (old WordPress files, `wp-content`, etc.). **Download a backup of `public_html` (Site Tools → Security → Backups) before using it.** Normal pushes never delete anything.
 
 ---

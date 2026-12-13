@@ -1,0 +1,23 @@
+name: Business profile sync check
+
+on:
+  pull_request:
+    paths:
+      - "data/business-profile.json"
+      - "scripts/sync-business-profile.py"
+      - "*.html"
+      - ".github/workflows/business-profile.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: HTML matches business-profile.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync script accepts profile JSON
+        # Dashboard Publish PRs may update only data/business-profile.json.
+        # Deploy re-bakes HTML on main; this job only proves the script runs cleanly.
+        run: python3 scripts/sync-business-profile.py

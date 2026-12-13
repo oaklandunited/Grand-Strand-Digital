@@ -118,24 +118,19 @@
   .cta-form{flex-direction:column}
 }
 </style>
-<script type="application/ld+json">
+<!--bp:jsonld-business--><script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": [
+    "LocalBusiness",
+    "ProfessionalService"
+  ],
   "@id": "https://grandstranddigital.com/#business",
   "name": "Grand Strand Digital",
   "url": "https://grandstranddigital.com/",
   "logo": "https://grandstranddigital.com/logo.png",
   "image": "https://grandstranddigital.com/logo.png",
   "description": "AI consulting, AI agents, workflow automation, web design, and local SEO for businesses in Myrtle Beach and along the Grand Strand, from Wilmington to Pawleys Island.",
-  "telephone": "+1-843-900-1976",
-  "email": "hello@grandstranddigital.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Myrtle Beach",
-    "addressRegion": "SC",
-    "addressCountry": "US"
-  },
   "areaServed": [
     {
       "@type": "City",
@@ -180,7 +175,8 @@
     {
       "@type": "State",
       "name": "North Carolina"
-    }
+    },
+    "Myrtle Beach and the Grand Strand (Wilmington to Pawleys Island), plus clients nationwide"
   ],
   "knowsAbout": [
     "Artificial intelligence consulting",
@@ -198,9 +194,17 @@
       "https://webpalmbeaches.com/",
       "https://capitolcodesign.com/"
     ]
+  },
+  "telephone": "+1-843-900-1976",
+  "email": "hello@grandstranddigital.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Myrtle Beach",
+    "addressRegion": "SC",
+    "addressCountry": "US"
   }
 }
-</script>
+</script><!--/bp:jsonld-business-->
 </head>
 <body>
 
@@ -215,7 +219,7 @@
     <a href="process.html">Process</a>
     <a href="clients.html">Clients</a>
     <a href="project-brief.html">AI Project Brief</a>
-    <a href="tel:8439001976" class="nav-phone">843-900-1976</a>
+    <!--bp:phone-nav--><a href="tel:8439001976" class="nav-phone">843-900-1976</a><!--/bp:phone-nav-->
     <a href="contact.html" class="nav-cta">Book a Strategy Call</a>
   </div>
   <button class="mobile-toggle" aria-label="Menu">&#9776;</button>
@@ -259,19 +263,7 @@
   </div>
 </section>
 
-<!-- Trust Bar -->
-<section style="padding:2.5rem 0;background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
-  <div class="container">
-    <p style="text-align:center;font-family:var(--heading);font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.75rem">Working with businesses from Wilmington to Pawleys Island</p>
-    <div style="display:flex;justify-content:center;align-items:center;gap:3.5rem;flex-wrap:wrap">
-      <span style="font-family:var(--heading);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)">Coastal Realty</span>
-      <span style="font-family:var(--heading);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)">Ocean Eats</span>
-      <span style="font-family:var(--heading);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)">Palmetto Tech</span>
-      <span style="font-family:var(--heading);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)">Beach Fitness</span>
-      <span style="font-family:var(--heading);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)">Carolina Health</span>
-    </div>
-  </div>
-</section>
+<!--bp:clients-strip--><!--/bp:clients-strip-->
 
 <!-- Services -->
 <section class="services" id="services">
@@ -388,50 +380,9 @@
   </div>
 </section>
 
-<!-- Testimonials -->
-<section id="testimonials">
-  <div class="container">
-    <div style="text-align:center;max-width:600px;margin:0 auto">
-      <div class="section-label reveal" style="justify-content:center">Client Stories</div>
-      <h2 class="section-title reveal stagger-1">Grand Strand businesses<br>we work with</h2>
-    </div>
-    <div class="testimonials-grid">
-      <div class="testimonial reveal">
-        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"Grand Strand Digital's AI-powered approach completely transformed our online presence. Within three months, our organic traffic increased by over 200%, and we're now ranking on the first page for all our target keywords."</blockquote>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">JD</div>
-          <div>
-            <div class="testimonial-name">James Davis</div>
-            <div class="testimonial-role">Beach Fitness Center, Myrtle Beach</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial reveal stagger-1">
-        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"The team at Grand Strand Digital understands the unique challenges of local businesses in Myrtle Beach. Their AI tools identified opportunities we never would have found on our own, resulting in a 75% increase in qualified leads."</blockquote>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">LM</div>
-          <div>
-            <div class="testimonial-name">Lisa Martinez</div>
-            <div class="testimonial-role">Carolina Health Clinic, Myrtle Beach</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial reveal stagger-2">
-        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"As a small business competing with big national chains, we needed an edge. Grand Strand's AI-powered keyword research found untapped opportunities that helped us carve out our own space in the search results."</blockquote>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">RT</div>
-          <div>
-            <div class="testimonial-name">Robert Taylor</div>
-            <div class="testimonial-role">Palmetto Tech Solutions, Conway</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<!--bp:reviews-home--><!--/bp:reviews-home-->
+
+<!--bp:awards--><!--/bp:awards-->
 
 <!-- CTA -->
 <section class="cta-section" id="cta">
@@ -445,7 +396,7 @@
       <button type="submit" class="btn-primary">Let's Talk</button>
     </form>
     <p id="ctaStatus" role="status" aria-live="polite" style="margin-top:.75rem;font-size:.9rem;color:var(--gold);min-height:1.2em"></p>
-    <p class="reveal stagger-4" style="margin-top:1rem;font-size:.8rem;color:rgba(255,255,255,.4)">Or call Grand Strand Digital at <a href="tel:8439001976" style="color:var(--gold);font-weight:700">843-900-1976</a>.</p>
+    <!--bp:cta-call-line--><p class="reveal stagger-4" style="margin-top:1rem;font-size:.8rem;color:rgba(255,255,255,.4)">Or call Grand Strand Digital at <a href="tel:8439001976" style="color:var(--gold);font-weight:700">843-900-1976</a>.</p><!--/bp:cta-call-line-->
   </div>
 </section>
 
@@ -458,7 +409,7 @@
           <img src="logo.png" alt="Grand Strand Digital" width="42" height="44" decoding="async">
         </a>
         <p>AI consulting, automation, and web design for businesses from Wilmington to Pawleys Island. Serving the Grand Strand and clients nationwide.</p>
-        <a href="tel:8439001976" class="footer-phone">843-900-1976</a>
+        <!--bp:phone-footer--><a href="tel:8439001976" class="footer-phone">843-900-1976</a><!--/bp:phone-footer-->
       </div>
       <div class="footer-links">
         <div class="footer-col">

@@ -4,6 +4,25 @@ Marketing site for [Grand Strand Digital](https://grandstranddigital.com) — AI
 
 Static HTML/CSS/JS hosted on SiteGround. Deploy notes: [`docs/siteground-deployment.md`](docs/siteground-deployment.md).
 
+## Business profile (NAP + proof)
+
+Shared contact and permissioned proof facts live in [`data/business-profile.json`](data/business-profile.json) (schema v1). A build-safe sync step bakes those values into the served HTML and JSON-LD — there is **no client-side fetch** of this file (Googlebot must see address, phone, email, GBP, awards, and permissioned reviews/clients in the HTML).
+
+### How Publish from the marketing dashboard updates this site
+
+1. In [gm-marketing-dashboard](https://github.com/oaklandunited/gm-marketing-dashboard), open **Profile** for Grand Strand Digital, edit NAP / awards / reviews / clients, and save the draft (browser `localStorage`).
+2. Click **Publish to site**. The dashboard API (with `GITHUB_TOKEN` + `DASHBOARD_PUBLISH_SECRET`) opens a PR on this repo that updates only `data/business-profile.json` (bumps `version`, sets `publishedAt`).
+3. Merge that PR into `main` (or let the usual review path finish).
+4. On deploy to SiteGround, GitHub Actions runs `python3 scripts/sync-business-profile.py`, which rewrites `<!--bp:…-->` slots in the public HTML (nav/footer phone, contact blocks, LocalBusiness / Review / award JSON-LD, optional awards/reviews/clients sections). Empty or unpermissioned fields are omitted so nothing renders blank or fake.
+5. `data/` and `scripts/` are not uploaded to `public_html`; only the baked HTML is.
+
+Locally after editing the JSON by hand:
+
+```bash
+python3 scripts/sync-business-profile.py          # write HTML
+python3 scripts/sync-business-profile.py --check  # CI drift check
+```
+
 ## Microsoft Clarity (analytics)
 
 Session analytics via Microsoft Clarity, loaded only after visitor consent.

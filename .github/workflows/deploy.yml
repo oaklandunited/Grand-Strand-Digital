@@ -29,6 +29,9 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Bake business profile into HTML
+        run: python3 scripts/sync-business-profile.py
+
       - name: Prepare SSH key
         env:
           SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
@@ -68,6 +71,7 @@ jobs:
           # Excluded paths are never uploaded, and (with --delete) never removed from the server.
           rsync -rlzvc $DELETE_FLAG \
             --exclude '/.git/' --exclude '/.github/' --exclude '/.gitignore' --exclude '/docs/' \
+            --exclude '/data/' --exclude '/scripts/' \
             --exclude '/api/config.php' --exclude '/svg-logo-mockup-lab.html' \
             --exclude 'php_errorlog' --exclude 'error_log' --exclude '*.log' \
             --exclude '/.well-known/' --exclude '/cgi-bin/' --exclude '.user.ini' \
