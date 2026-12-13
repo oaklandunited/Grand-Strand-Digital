@@ -17,6 +17,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_PATH = ROOT / "data" / "business-profile.json"
@@ -118,6 +119,36 @@ def schema_telephone(phone: str) -> str:
 
 def esc(text: str) -> str:
     return html.escape(text or "", quote=True)
+
+
+def is_http_url(url: str) -> bool:
+    """Allow only absolute http(s) URLs with a host."""
+    try:
+        parsed = urlparse((url or "").strip())
+    except ValueError:
+        return False
+    return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+
+
+def review_stars_html(review: dict, css_class: str) -> str:
+    """Stars only when the profile includes an explicit 1–5 rating."""
+    rating = review.get("rating")
+    if isinstance(rating, bool) or not isinstance(rating, (int, float)):
+        return ""
+    if int(rating) != rating or not 1 <= int(rating) <= 5:
+        return ""
+    stars = "&#9733;" * int(rating)
+    return f'<div class="{css_class}">{stars}</div>'
+
+
+def jsonld_for_html(payload: dict) -> str:
+    """Serialize JSON-LD so a profile string cannot close the script tag."""
+    body = json.dumps(payload, indent=2, ensure_ascii=False)
+    return (
+        body.replace("&", "\\u0026")
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+    )
 
 
 def display_phone(phone: str) -> str:
@@ -251,7 +282,7 @@ def slot_email_link(profile: dict) -> str:
 
 def slot_gbp_link(profile: dict) -> str:
     url = (profile.get("googleBusinessProfileUrl") or "").strip()
-    if not url:
+    if not is_http_url(url):
         return ""
     return (
         f'<a href="{esc(url)}" rel="noopener noreferrer" target="_blank">'
@@ -313,17 +344,15 @@ def slot_contact_service_area_block(profile: dict) -> str:
     text = (profile.get("serviceArea") or "").strip()
     if not text:
         return ""
-    # Prefer a short primary line; keep the full string if no parenthesis split.
+    # Split "Lead (detail), tail" without inventing geography.
     primary = text
     secondary = ""
-    if "(" in text and text.endswith(")"):
-        # e.g. "Myrtle Beach and the Grand Strand (Wilmington…)"
-        pass
-    addr = profile.get("streetAddress") or {}
-    city = (addr.get("city") or "").strip()
-    if city and "Grand Strand" in text:
-        primary = f"{city} and the Grand Strand"
-        secondary = "Wilmington to Pawleys Island, plus clients nationwide"
+    match = re.match(r"^(.*?)\s*\(([^)]+)\)\s*,?\s*(.*)$", text)
+    if match and match.group(1).strip():
+        primary = match.group(1).strip()
+        detail = match.group(2).strip()
+        tail = match.group(3).strip().lstrip(",").strip()
+        secondary = f"{detail}, {tail}" if tail else detail
     return f"""        <div class="contact-method">
           <div class="cm-icon">&#128205;</div>
           <div>
@@ -336,7 +365,7 @@ def slot_contact_service_area_block(profile: dict) -> str:
 
 def slot_contact_gbp_block(profile: dict) -> str:
     url = (profile.get("googleBusinessProfileUrl") or "").strip()
-    if not url:
+    if not is_http_url(url):
         return ""
     return f"""        <div class="contact-method">
           <div class="cm-icon">&#128506;</div>
@@ -361,7 +390,7 @@ def slot_clients_strip(profile: dict) -> str:
             "font-family:var(--heading);font-weight:700;font-size:.85rem;"
             "letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)"
         )
-        if url:
+        if is_http_url(url):
             items.append(
                 f'<a href="{esc(url)}" rel="noopener noreferrer" style="{style}">{esc(name)}</a>'
             )
@@ -394,9 +423,10 @@ def slot_reviews_home(profile: dict) -> str:
         stagger = "" if i == 0 else f" stagger-{i}"
         initials = "".join(p[0] for p in author.split()[:2]).upper() or "•"
         role = esc(source) if source else ""
+        stars = review_stars_html(r, "testimonial-stars")
         cards.append(
             f"""      <div class="testimonial reveal{stagger}">
-        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        {stars}
         <blockquote>"{esc(quote)}"</blockquote>
         <div class="testimonial-author">
           <div class="testimonial-avatar">{esc(initials)}</div>
@@ -434,13 +464,14 @@ def slot_reviews_clients_page(profile: dict) -> str:
         source = (r.get("source") or "").strip()
         if not quote or not author:
             continue
+        stars = review_stars_html(r, "ft-stars")
         blocks.append(
             f"""    <div class="featured-testimonial reveal">
       <div class="ft-visual">
         <div class="big-quote">"</div>
         <div class="ft-name">{esc(author)}</div>
         {f'<div class="ft-role">{esc(source)}</div>' if source else ""}
-        <div class="ft-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        {stars}
       </div>
       <div class="ft-content">
         <blockquote>"{esc(quote)}"</blockquote>
@@ -474,7 +505,7 @@ def slot_awards(profile: dict) -> str:
         meta = ", ".join(p for p in (issuer, date) if p)
         title_html = (
             f'<a href="{esc(url)}" rel="noopener noreferrer" target="_blank">{esc(title)}</a>'
-            if url
+            if is_http_url(url)
             else esc(title)
         )
         items.append(
@@ -524,6 +555,40 @@ def slot_contact_hero_blurb(profile: dict) -> str:
             "Fill out the form and we reply to every inquiry within one business day."
         )
     return f'<p class="reveal stagger-2">{body}</p>'
+
+
+def contact_page_description(profile: dict) -> str:
+    base = (
+        "Book a free 30-minute AI and web strategy call. Serving Myrtle Beach, "
+        "Conway, North Myrtle Beach, and Wilmington."
+    )
+    phone = display_phone(profile.get("phone", ""))
+    return f"{base} Call {phone}." if phone else base
+
+
+def slot_contact_meta_description(profile: dict) -> str:
+    return (
+        f'<meta name="description" content="{esc(contact_page_description(profile))}">'
+    )
+
+
+def slot_contact_og_description(profile: dict) -> str:
+    return (
+        '<meta property="og:description" '
+        f'content="{esc(contact_page_description(profile))}">'
+    )
+
+
+def slot_contact_success_call(profile: dict) -> str:
+    phone = display_phone(profile.get("phone", ""))
+    href = tel_href(phone)
+    if not href:
+        return ""
+    return (
+        '<p style="margin-top:1rem;font-size:.9rem">Can\'t wait? Call us now at '
+        f'<a href="{esc(href)}" style="color:var(--accent-ink);font-weight:700">'
+        f"{esc(phone)}</a></p>"
+    )
 
 
 def slot_phone_link_accent(profile: dict) -> str:
@@ -609,7 +674,7 @@ def slot_privacy_contact_list(profile: dict) -> str:
             f'        <li>Phone: <a href="{esc(href)}">{esc(phone)}</a></li>'
         )
     gbp = (profile.get("googleBusinessProfileUrl") or "").strip()
-    if gbp:
+    if is_http_url(gbp):
         items.append(
             f'        <li>Google Business Profile: <a href="{esc(gbp)}" '
             f'rel="noopener noreferrer" target="_blank">View listing</a></li>'
@@ -646,7 +711,7 @@ def build_local_business(profile: dict) -> dict:
         # Keep structured places; also expose free-text area for clarity.
         node["areaServed"] = list(DEFAULT_AREA_SERVED) + [service_area]
     gbp = (profile.get("googleBusinessProfileUrl") or "").strip()
-    if gbp:
+    if is_http_url(gbp):
         node["sameAs"] = [gbp]
     awards = [
         (a.get("title") or "").strip()
@@ -693,7 +758,7 @@ def slot_jsonld_business(profile: dict) -> str:
         payload["@graph"][0] = business_copy
     else:
         payload = business
-    body = json.dumps(payload, indent=2, ensure_ascii=False)
+    body = jsonld_for_html(payload)
     return f'<script type="application/ld+json">\n{body}\n</script>'
 
 
@@ -702,6 +767,9 @@ SLOTS = {
     "phone-footer": slot_phone_footer,
     "phone-link": slot_phone_link,
     "phone-link-accent": slot_phone_link_accent,
+    "contact-meta-description": slot_contact_meta_description,
+    "contact-og-description": slot_contact_og_description,
+    "contact-success-call": slot_contact_success_call,
     "phone-cta": slot_phone_cta,
     "phone-or-call": slot_phone_or_call,
     "phone-or-call-gold": slot_phone_or_call_gold,
