@@ -55,6 +55,7 @@ SITE_FOUNDER = {
     "description": "30 years in technology and the legal field.",
     "sameAs": [
         "https://webpalmbeaches.com/",
+        "https://techpalmbeaches.com/",
         "https://capitolcodesign.com/",
     ],
 }

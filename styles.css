@@ -174,8 +174,10 @@ footer{background:var(--bg-dark);padding:3.5rem 0 2rem;color:rgba(255,255,255,.6
 .footer-brand .nav-logo{margin-bottom:.75rem}
 .footer-brand .nav-logo img{height:44px;filter:none}
 .footer-brand p{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.7;font-family:var(--body);margin-top:.5rem}
-.footer-links{display:flex;gap:4rem}
+.footer-links{display:flex;gap:3rem;flex-wrap:wrap}
+.footer-col{min-width:10rem;max-width:16rem}
 .footer-col h5{font-family:var(--heading);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:.75rem}
+.footer-col .footer-note{font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.45);margin:0 0 .65rem;font-family:var(--body)}
 .footer-col a{display:block;font-size:.85rem;color:rgba(255,255,255,.5);padding:.3rem 0;transition:color .3s;font-family:var(--body)}
 .footer-col a:hover{color:var(--text-light)}
 .footer-phone{display:inline-block;margin-top:.75rem;font-family:var(--heading);font-size:.9rem;font-weight:700;color:var(--gold);letter-spacing:.05em;transition:color .3s}
