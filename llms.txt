@@ -37,6 +37,16 @@ This site does not provide legal advice.
 - Privacy: https://grandstranddigital.com/privacy.html
 - Sitemap: https://grandstranddigital.com/sitemap.xml
 
+
+## City & industry pages
+
+- Myrtle Beach: https://grandstranddigital.com/myrtle-beach-ai-web-design.html
+- North Myrtle Beach: https://grandstranddigital.com/north-myrtle-beach-ai-web-design.html
+- Conway: https://grandstranddigital.com/conway-ai-web-design.html
+- Murrells Inlet: https://grandstranddigital.com/murrells-inlet-ai-web-design.html
+- Vacation rentals: https://grandstranddigital.com/vacation-rentals-ai.html
+- Home services: https://grandstranddigital.com/home-services-ai.html
+
 ## Geographic focus
 
 Primary: Myrtle Beach, North Myrtle Beach, Surfside Beach, Murrells Inlet, Pawleys Island, Conway, Little River (South Carolina), and Wilmington / Brunswick County (North Carolina). Territory is the Grand Strand coastal corridor — not Palm Beach County or Sacramento agency SERPs.
