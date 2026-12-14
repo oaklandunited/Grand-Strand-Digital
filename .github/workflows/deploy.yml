@@ -72,12 +72,25 @@ jobs:
           rsync -rlzvc $DELETE_FLAG \
             --exclude '/.git/' --exclude '/.github/' --exclude '/.gitignore' --exclude '/docs/' \
             --exclude '/data/' --exclude '/scripts/' \
-            --exclude '/api/config.php' --exclude '/svg-logo-mockup-lab.html' \
+            --exclude '/api/config.php' \
             --exclude 'php_errorlog' --exclude 'error_log' --exclude '*.log' \
             --exclude '/.well-known/' --exclude '/cgi-bin/' --exclude '.user.ini' \
             -e "ssh -i ~/.ssh/id_deploy -p $SSH_PORT -o StrictHostKeyChecking=yes" \
             ./ "$SSH_USER@$SSH_HOST:$TARGET"
 
+      - name: Remove retired server orphans
+        env:
+          SSH_HOST: ${{ secrets.SITEGROUND_HOST }}
+          SSH_USER: ${{ secrets.SITEGROUND_USERNAME }}
+          SSH_PORT: ${{ secrets.SITEGROUND_PORT || '18765' }}
+          TARGET: ${{ secrets.SITEGROUND_TARGET_PATH || '/home/customer/www/grandstranddigital.com/public_html/' }}
+        run: |
+          # rsync exclude never deletes an already-uploaded file; remove known orphans explicitly.
+          ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" -o StrictHostKeyChecking=yes \
+            "$SSH_USER@$SSH_HOST" \
+            "rm -f '${TARGET%/}/svg-logo-mockup-lab.html' '${TARGET%/}/logo.svg'"
+
       - name: Remove SSH key
         if: always()
         run: rm -f ~/.ssh/id_deploy
+

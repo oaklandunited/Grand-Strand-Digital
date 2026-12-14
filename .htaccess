@@ -7,18 +7,25 @@ ServerSignature Off
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Force HTTPS (also works behind Cloudflare / SiteGround CDN)
+    # Force HTTPS first (permanent). Prefer the Host header so apex/www
+    # can be normalized in the next rule without a second hop when possible.
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Canonical host: www → apex (301)
+    RewriteCond %{HTTP_HOST} ^www\.grandstranddigital\.com$ [NC]
+    RewriteRule ^ https://grandstranddigital.com%{REQUEST_URI} [L,R=301]
 
     # The site no longer runs WordPress: refuse the old attack surface
     # (password guessing on wp-login/xmlrpc, plugin exploits) even if files linger on the server.
     RewriteRule ^(xmlrpc\.php|wp-login\.php|wp-config\.php|wp-cron\.php|wp-signup\.php|wp-trackback\.php|wp-links-opml\.php|wp-blog-header\.php|wp-load\.php|wp-settings\.php|wp-mail\.php|wp-activate\.php|wp-comments-post\.php|index\.php|readme\.html|license\.txt|wp-admin(/.*)?|wp-includes(/.*)?|wp-content(/.*)?|wp-json(/.*)?)$ - [F,L,NC]
 
-    # Clean URL for the privacy policy (redirect trailing slash so relative assets resolve)
-    RewriteRule ^privacy/$ /privacy [R=301,L]
-    RewriteRule ^privacy$ privacy.html [L]
+    # Retired internal mockup lab — gone for good (was indexable while live)
+    RewriteRule ^svg-logo-mockup-lab\.html$ - [G,L]
+
+    # Privacy: one canonical URL (privacy.html). Redirect clean /privacy and trailing slash.
+    RewriteRule ^privacy/?$ /privacy.html [R=301,L]
 </IfModule>
 
 # Hide dotfiles, logs, backups, docs and data files
