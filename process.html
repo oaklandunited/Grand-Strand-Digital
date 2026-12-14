@@ -41,55 +41,110 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "How long does a project take?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It depends on scope. A focused AI chatbot can be live in 2 to 3 weeks. Larger automation systems usually take 6 to 10 weeks. You'll get a realistic timeline on your free strategy call."
-      }
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does a project take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on scope. A focused AI chatbot can be live in 2 to 3 weeks. Larger automation systems usually take 6 to 10 weeks. You'll get a realistic timeline on your free strategy call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to be technical?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We handle the technical work, explain everything in plain language, and train your team on any new tools. Clients range from owner-operators to companies with dozens of staff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Packages start at $3,500, with larger engagements at $9,500 and $19,500. Every project gets a written, fixed-price proposal before any work begins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will AI replace my staff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AI takes over repetitive tasks so your people can spend their time on customers and the work that needs a human."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after launch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We monitor and improve your systems over time. Monthly support plans keep them up to date as your business changes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work with businesses outside Myrtle Beach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We work up and down the coast, from Wilmington and Brunswick County to Murrells Inlet and Pawleys Island, inland to Conway, and with clients nationwide by video call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you need from us before a proposal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A clear description of the workflow or website problem, who handles inquiries today, and which tools you already use (booking, CRM, email, POS). The free strategy call and optional AI Project Brief cover the rest before any fixed-price proposal."
+          }
+        }
+      ]
     },
     {
-      "@type": "Question",
-      "name": "Do I need to be technical?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. We handle the technical work, explain everything in plain language, and train your team on any new tools. Clients range from owner-operators to companies with dozens of staff."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much does it cost?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Packages start at $3,500, with larger engagements at $9,500 and $19,500. Every project gets a written, fixed-price proposal before any work begins."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will AI replace my staff?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. AI takes over repetitive tasks so your people can spend their time on customers and the work that needs a human."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens after launch?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We monitor and improve your systems over time. Monthly support plans keep them up to date as your business changes."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you work with businesses outside Myrtle Beach?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We work up and down the coast, from Wilmington and Brunswick County to Murrells Inlet and Pawleys Island, inland to Conway, and with clients nationwide by video call."
-      }
+      "@type": "HowTo",
+      "name": "How Grand Strand Digital runs an AI or web project",
+      "description": "Six-step process from discovery through ongoing optimization for Myrtle Beach and Grand Strand businesses.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Discovery Call",
+          "text": "A free 30-minute strategy call to map goals, constraints, and whether AI, automation, or web work is the right fit."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Audit & Blueprint",
+          "text": "Review workflows and tools, then deliver a written plan with priorities, timeline, and a fixed price."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Build & Iterate",
+          "text": "Short sprints with a live demo each week so feedback is on working software, not mockups."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Testing & Quality Assurance",
+          "text": "Test workflows, integrations, and edge cases — including what happens when the AI does not know the answer — before launch."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Launch & Go Live",
+          "text": "Schedule launch around your calendar and train your team with written guides."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Evolve & Optimize",
+          "text": "Monitor results after launch and adjust as your business and the seasons change. Monthly support plans are available."
+        }
+      ]
     }
   ]
 }
@@ -318,6 +373,10 @@
         <div class="accordion-item">
           <div class="accordion-header">Do you work with businesses outside Myrtle Beach? <div class="accordion-icon"></div></div>
           <div class="accordion-body"><p>Yes. We work up and down the coast, from Wilmington and Brunswick County to Murrells Inlet and Pawleys Island, inland to Conway, and with clients nationwide by video call.</p></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">What do you need from us before a proposal? <div class="accordion-icon"></div></div>
+          <div class="accordion-body"><p>A clear description of the workflow or website problem, who handles inquiries today, and which tools you already use (booking, CRM, email, POS). The free strategy call and optional AI Project Brief cover the rest before any fixed-price proposal.</p></div>
         </div>
       </div>
     </div>
